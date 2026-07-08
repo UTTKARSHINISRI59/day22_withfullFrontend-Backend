@@ -138,7 +138,7 @@ const deletePost = async (req, res) => {
     try {
         console.log(req.body);
         const { id } = req.params;
-        const { title, content } = req.body;
+        // const { title, content } = req.body;
 
         let post = await Post.findById(id);
         if(!post){
@@ -156,7 +156,8 @@ const deletePost = async (req, res) => {
             });
         }
 
-        await Post.findByIdAndDelete(id);
+        // await Post.findByIdAndDelete(id);
+        await post.deleteOne();
 
         res.status(200).json({
             success:true,
